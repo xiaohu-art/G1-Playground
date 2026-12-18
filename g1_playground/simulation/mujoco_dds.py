@@ -24,7 +24,6 @@ class G1MujocoDdsServer:
         torque_limits,
         *,
         body_index=None,
-        hand=None,
         sport_state_factory: Callable | None = None,
         sport_publish_hz: float = 50.0,
         command_timeout: float = 0.1,
@@ -45,7 +44,6 @@ class G1MujocoDdsServer:
         )
         if self.body_index.shape != self.torque_limits.shape:
             raise ValueError("body index must supply one model actuator per torque limit")
-        self.hand = hand
         actuators = getattr(getattr(backend, "model", None), "nu", None)
         self.num_actuators = int(actuators) if actuators is not None else int(self.torque_limits.shape[0])
         self.timestep = backend.timestep
@@ -125,13 +123,8 @@ class G1MujocoDdsServer:
 
         torque = np.zeros(self.num_actuators, dtype=np.float64)
         torque[self.body_index] = body_torque
-        if self.hand is not None:
-            hand_index, hand_torque = self.hand.torque(self._state.joint_pos, self._state.joint_vel, now)
-            torque[hand_index] = hand_torque
 
         self._state = self.backend.step(torque, self.support_scale(now))
-        if self.hand is not None:
-            self.hand.publish(self._state.joint_pos, self._state.joint_vel, self.timestep)
         self._physics_steps += 1
         if self._physics_steps % self.sport_stride == 0:
             self.publish_sport_state(self._state)
@@ -154,6 +147,4 @@ class G1MujocoDdsServer:
             self.shutdown()
 
     def shutdown(self) -> bool:
-        if self.hand is not None:
-            self.hand.shutdown()
         return self.robot_endpoint.close()

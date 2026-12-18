@@ -86,8 +86,8 @@ Python writes only joint position/velocity/torque, quaternion, and gyroscope int
 snapshot defaults provide zero accelerometer, RPY, and wireless-remote fields. The fixed simulator
 `mode_machine=5` is supplied explicitly when the launcher constructs the native endpoint; it is not user YAML.
 
-The viewer remains observation-only and runs on copied render data. Unit and loopback tests can instantiate the
-viewer-free backend/server layers directly; the public simulator launcher intentionally requires a display.
+The viewer runs on copied render data. The backend and DDS server can run without a viewer.
+The public simulator launcher requires a display.
 
 > [!CAUTION]
 > Software checks, damping, torque clipping, and simulator behavior do not establish hardware safety. Keep the robot's

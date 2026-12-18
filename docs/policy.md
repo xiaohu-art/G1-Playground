@@ -17,9 +17,8 @@ data:
 
 There is no separate observation/action DoF block. The policy constructs two `DoFAdapter`s around that single list: one
 maps runtime state into policy order and the other maps targets back into G1 runtime order. The name-based mapping is
-equivalent to LeggedLabDeploy's index-based `joint2motor_idx`, which is pinned by
-[`tests/test_leggedlab_parity.py`](../tests/test_leggedlab_parity.py) against hardcoded reference values. The launcher
-also uses the same `policy.dof` once to compose default position and gains for `G1Env`.
+equivalent to LeggedLabDeploy's index-based `joint2motor_idx`. The launcher also uses `policy.dof` to compose
+default positions and gains for `G1Env`.
 
 Checkpoint-shape invariants are code contracts, not tunable YAML:
 
